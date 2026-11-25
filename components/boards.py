@@ -47,4 +47,5 @@ from gem5.components.boards.se_binary_workload import SEBinaryWorkload
 
 HW0RISCVBoard = SimpleBoard
 HW1RISCVBoard = SimpleBoard
+HW2RISCVBoard = SimpleBoard
 

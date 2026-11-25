@@ -89,3 +89,12 @@ class HW1LPDDR3_1600_1x32(ChanneledMemory):
             interleaving_size=128,
             size="1GiB",
         )
+
+class HW2DDR3_1600_8x8(ChanneledMemory):
+    def __init__(self):
+        super().__init__(
+            dram_interface_class=DDR3_1600_8x8,
+            num_channels=1,
+            interleaving_size=128,
+            size="1GiB",
+        )

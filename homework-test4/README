@@ -1,0 +1,49 @@
+# Gem5 homework4-实验四操作指导
+
+## 步骤一：在HW2TimingSimpleCPU上模拟执行DAXPYWorkload与HelloWorldWorkload
+
+修改/components中配置文件，编写run.py后，进行两次实验：
+
+- 分别将工作负载设置为 DAXPYWorkload 与 HelloWorldWorkload
+- 在gem5根目录打开终端，运行以下指令进行实验测试：
+
+```bash
+build/RISCV/gem5.opt -d m5out/1-1/ -re /root/gem5-assignment-zyz/run.py
+build/RISCV/gem5.opt -d m5out/1-2/ -re /root/gem5-assignment-zyz/run.py
+```
+
+其中：
+
+- “-d+文件夹路径”表示输出文件存放在指定文件夹中
+- “-re”表示将stdout和stderr分离成两个文件
+
+## 步骤二：在HW2MinorCPU上更改发射延迟和浮点操作延迟
+
+修改/components/processors.py中HW2MinorCPU的配置，进行三次实验：
+
+- 调整发射延迟与浮点操作延迟
+
+```python
+整数发射延迟int_issue_latency
+整数操作延迟int_operation_latency=1
+浮点发射延迟fp_issue_latency
+浮点操作延迟fp_operation_latency
+```
+
+- （可选）分别将工作负载设置为 DAXPYWorkload 与 HelloWorldWorkload
+- 在gem5根目录打开终端，运行以下指令进行实验测试：
+
+```bash
+build/RISCV/gem5.opt -d m5out/2-11/ -re /root/gem5-assignment-zyz/run.py
+build/RISCV/gem5.opt -d m5out/2-12/ -re /root/gem5-assignment-zyz/run.py
+...
+```
+
+| **文件夹** | **说明** |
+| --- | --- |
+| 2-11 | 步骤二，工作负载DAXPYWorkload，发射延迟=3，浮点操作延迟=2 |
+| 2-12 | 步骤二，工作负载DAXPYWorkload，发射延迟=2，浮点操作延迟=3 |
+| 2-13 | 步骤二，工作负载DAXPYWorkload，发射延迟=6，浮点操作延迟=1 |
+| 2-21 | 步骤二，工作负载HelloWorldWorkload，发射延迟=3，浮点操作延迟=2 |
+| 2-22 | 步骤二，工作负载HelloWorldWorkload，发射延迟=2，浮点操作延迟=3 |
+| 2-23 | 步骤二，工作负载HelloWorldWorkload，发射延迟=6，浮点操作延迟=1 |

@@ -57,3 +57,103 @@ class HW1TimingSimpleCPU(SimpleProcessor):
 class HW1MinorCPU(SimpleProcessor):
     def __init__(self):
         super().__init__(cpu_type=CPUTypes.MINOR, num_cores=1, isa=ISA.RISCV)
+
+class HW2TimingSimpleCPU(SimpleProcessor):
+    def __init__(self):
+        super().__init__(cpu_type=CPUTypes.TIMING, num_cores=1, isa=ISA.RISCV)
+
+
+# HW2MinorCPU(
+#     int_issue_latency=1,
+#     int_operation_latency=1,
+#     fp_issue_latency=1,
+#     fp_operation_latency=6,
+# )
+
+from gem5.components.processors.base_cpu_core import BaseCPUCore
+from gem5.components.processors.base_cpu_processor import BaseCPUProcessor
+from m5.objects import (
+    MinorDefaultFloatSimdFU,
+    MinorDefaultIntDivFU,
+    MinorDefaultIntFU,
+    MinorDefaultIntMulFU,
+    MinorDefaultMemFU,
+    MinorDefaultMiscFU,
+    MinorFUPool,
+    RiscvMinorCPU,
+)
+
+
+class HW2FloatSIMDFU(MinorDefaultFloatSimdFU):
+    def __init__(self, operation_latency: int, issue_latency: int):
+        super().__init__()
+        self.opLat = operation_latency
+        self.issueLat = issue_latency
+
+
+class HW2IntFU(MinorDefaultIntFU):
+    def __init__(self, operation_latency: int, issue_latency: int):
+        super().__init__()
+        self.opLat = operation_latency
+        self.issueLat = issue_latency
+
+# MinorCPU 的默认功能单元池
+# 包括两个整数运算单元、一个浮点运算单元和一个SIMD单元
+class HW2MinorFUPool(MinorFUPool):
+    def __init__(
+        self,
+        int_operation_latency: int,
+        int_issue_latency: int,
+        fp_operation_latency: int,
+        fp_issue_latency: int,
+    ):
+        super().__init__()
+        self.funcUnits = [
+            HW2IntFU(int_operation_latency, int_issue_latency),
+            HW2IntFU(int_operation_latency, int_issue_latency),
+            MinorDefaultIntMulFU(),
+            MinorDefaultIntDivFU(),
+            MinorDefaultMemFU(),
+            MinorDefaultMiscFU(),
+            HW2FloatSIMDFU(fp_operation_latency, fp_issue_latency),
+        ]
+
+
+class HW2MinorCore(RiscvMinorCPU):
+    def __init__(
+        self,
+        int_operation_latency: int,
+        int_issue_latency: int,
+        fp_operation_latency: int,
+        fp_issue_latency: int,
+    ):
+        super().__init__()
+        self.executeFuncUnits = HW2MinorFUPool(
+            int_operation_latency,
+            int_issue_latency,
+            fp_operation_latency,
+            fp_issue_latency,
+        )
+
+# 整数发射延迟int_issue_latency
+# 整数运算延迟int_operation_latency
+# 浮点发射延迟fp_issue_latency
+# 浮点运算延迟fp_operation_latency
+class HW2MinorCPU(BaseCPUProcessor):
+    def __init__(
+        self,
+        int_issue_latency: int = 1,
+        int_operation_latency: int = 4,
+        fp_issue_latency: int = 1,
+        fp_operation_latency: int = 8,
+    ):
+        core = BaseCPUCore(
+            HW2MinorCore(
+                int_operation_latency,
+                int_issue_latency,
+                fp_operation_latency,
+                fp_issue_latency,
+            ),
+            ISA.RISCV,
+        )
+        super().__init__([core])

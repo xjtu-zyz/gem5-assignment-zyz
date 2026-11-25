@@ -37,8 +37,15 @@
 #         )
 
    
+import pathlib
+
 from gem5.resources.resource import BinaryResource
 
+this_dir = pathlib.Path(__file__).parent.absolute()
+
+
 def HelloWorldWorkload():
-    binary = BinaryResource(local_path="/root/gem5-assignment-template/bin/riscv_hello")
+    binary = BinaryResource(
+        local_path=str(this_dir / "hello/riscv_hello")
+    )
     return binary

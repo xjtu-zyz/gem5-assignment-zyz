@@ -58,3 +58,15 @@ class HW1MESITwoLevelCache(MESITwoLevelCacheHierarchy):
             l2_assoc=4,
             num_l2_banks=4,
         )
+
+class HW2MESITwoLevelCache(MESITwoLevelCacheHierarchy):
+    def __init__(self):
+        super().__init__(
+            l1i_size="64KiB",
+            l1i_assoc=8,
+            l1d_size="64KiB",
+            l1d_assoc=8,
+            l2_size="256KiB",
+            l2_assoc=4,
+            num_l2_banks=4,
+        )
