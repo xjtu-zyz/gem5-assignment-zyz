@@ -29,6 +29,7 @@ from gem5.components.memory.dram_interfaces.ddr3 import (
     DDR3_1600_8x8,
     DDR3_2133_8x8,
 )
+from gem5.components.memory.dram_interfaces.ddr4 import DDR4_2400_8x8
 from gem5.components.memory.dram_interfaces.lpddr3 import (
     LPDDR3_1600_1x32,
 )
@@ -97,4 +98,14 @@ class HW2DDR3_1600_8x8(ChanneledMemory):
             num_channels=1,
             interleaving_size=128,
             size="1GiB",
+        )
+
+
+class HW3DDR4(ChanneledMemory):
+    def __init__(self):
+        super().__init__(
+            dram_interface_class=DDR4_2400_8x8,
+            num_channels=1,
+            interleaving_size=128,
+            size="2GiB",
         )
