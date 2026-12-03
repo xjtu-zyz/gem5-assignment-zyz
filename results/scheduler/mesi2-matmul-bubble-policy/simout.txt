@@ -1,0 +1,17 @@
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 25.0.0.1
+gem5 compiled Oct 27 2026 19:57:19
+gem5 started Dec  3 2026 14:25:51
+gem5 executing on iZbp15x9hh8jer2wgqld2vZ, pid 6466
+command line: /root/cssys/gem5/build/RISCV/gem5.opt --outdir=/root/gem5-assignment-zyz/results/scheduler/mesi2-matmul-bubble-policy -re /root/gem5-assignment-zyz/run_hetero_scheduler.py --task0 matmul --task1 bubble --mapping policy --cache-level 2
+
+Schedule: core0=matmul, core1=bubble
+Global frequency set at 1000000000000 ticks per second
+Beginning matrix multiply ...
+Beginning bubble sort ... 
+Finished matrix multiply.
+Execution time: 1.73698 ms
+Finished bubble sort.
+Finished simulation.

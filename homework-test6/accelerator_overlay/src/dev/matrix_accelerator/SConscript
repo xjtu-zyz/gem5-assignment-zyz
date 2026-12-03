@@ -1,0 +1,9 @@
+Import('*')
+
+SimObject(
+    'MatrixMultiplyAccelerator.py',
+    sim_objects=['MatrixMultiplyAccelerator'],
+)
+Source('matrix_multiply_accelerator.cc')
+DebugFlag('MatrixMultiplyAccelerator')
+

@@ -1,0 +1,14 @@
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 25.0.0.1
+gem5 compiled Oct 27 2026 19:57:19
+gem5 started Dec  3 2026 15:04:10
+gem5 executing on iZbp15x9hh8jer2wgqld2vZ, pid 6972
+command line: /root/cssys/gem5/build/RISCV/gem5.opt --outdir=/root/gem5-assignment-zyz/results/cache/matrix-lru-none -re /root/gem5-assignment-zyz/run_cache_study.py --binary /root/gem5-assignment-zyz/workloads/matmul/mm-ijk-gem5 --arguments 64 --replacement LRU --prefetch none
+
+Global frequency set at 1000000000000 ticks per second
+Beginning matrix multiply ...
+Finished matrix multiply.
+Execution time: 0.666019 ms
+Exited because: exiting with last active thread context
